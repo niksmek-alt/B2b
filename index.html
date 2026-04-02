@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PillowFlow | Professional B2B Solutions</title>
+    <style>
+        /* --- GLOBAL STYLES --- */
+        :root {
+            --bg-base: #0A0A0A;
+            --bg-surface: #151515;
+            --bg-input: #1A1A1A;
+            --text-primary: #FFFFFF;
+            --text-secondary: #999999;
+            --border-color: #333333;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            background-color: var(--bg-base);
+            color: var(--text-primary);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3 {
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+            line-height: 1.1;
+        }
+
+        h1 { font-size: 4rem; margin-bottom: 1rem; }
+        h2 { font-size: 2.5rem; margin-bottom: 1.5rem; }
+        h3 { font-size: 1.2rem; margin-bottom: 0.5rem; }
+        
+        p {
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 5%;
+        }
+
+        section {
+            padding: 120px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        section:last-child {
+            border-bottom: none;
+        }
+
+        /* --- BUTTONS --- */
+        .btn {
+            display: inline-block;
+            background-color: var(--text-primary);
+            color: var(--bg-base);
+            padding: 15px 30px;
+            text-decoration: none;
+            text-transform: uppercase;
+            font-weight: bold;
+            font-size: 0.9rem;
+            letter-spacing: 0.05em;
+            border: 1px solid var(--text-primary);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: transparent;
+            color: var(--text-primary);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--text-primary);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--text-primary);
+            color: var(--bg-base);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            display: flex;
+            align-items: center;
+            min-height: 80vh;
+            background: linear-gradient(rgba(10, 10, 10, 0.8), rgba(10, 10, 10, 0.9)), url('https://via.placeholder.com/1920x1080/1a1a1a/333333?text=Premium+Vehicle+Interior+Shot') center/cover;
+            padding-top: 80px;
+        }
+
+        .hero-content {
+            max-width: 600px;
+        }
+
+        /* --- WHO IT'S FOR --- */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        .icon-placeholder {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 20px;
+            border: 2px solid var(--border-color);
+            border-radius: 4px;
+        }
+
+        /* --- OPERATIONAL BENEFITS --- */
+        .benefit-row {
+            display: flex;
+            align-items: center;
+            gap: 60px;
+            margin-bottom: 80px;
+        }
+
+        .benefit-row:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .benefit-text, .benefit-image {
+            flex: 1;
+        }
+
+        .benefit-image {
+            height: 400px;
+            background-color: var(--bg-surface);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--border-color);
+        }
+
+        /* --- PILOT EVALUATION --- */
+        .pilot-section {
+            background-color: var(--bg-surface);
+            text-align: center;
+        }
+
+        .pilot-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* --- FIELD EVALUATION --- */
+        .placeholder-box {
+            border: 1px dashed var(--border-color);
+            padding: 60px;
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        /* --- HOW IT WORKS --- */
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            text-align: center;
+            margin-top: 60px;
+            position: relative;
+        }
+
+        .steps::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 10%;
+            right: 10%;
+            height: 1px;
+            background-color: var(--border-color);
+            z-index: 1;
+        }
+
+        .step {
+            position: relative;
+            z-index: 2;
+        }
+
+        .step-number {
+            background-color: var(--bg-base);
+            display: inline-block;
+            padding: 0 20px;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+        }
+
+        /* --- FORM SECTION --- */
+        .form-section {
+            background-color: var(--bg-surface);
+        }
+
+        .form-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: var(--bg-base);
+            padding: 60px;
+            border: 1px solid var(--border-color);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .form-group.full-width {
+            grid-column: span 2;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 15px;
+            background-color: var(--bg-input);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--text-primary);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+            margin: 10px 0;
+            color: var(--text-secondary);
+        }
+
+        .submit-btn {
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        .form-footer {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 0.85rem;
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            h2 { font-size: 2rem; }
+            .grid-3, .steps, .form-grid { grid-template-columns: 1fr; }
+            .benefit-row, .benefit-row:nth-child(even) { flex-direction: column; }
+            .steps::before { display: none; }
+            section { padding: 80px 0; }
+            .form-group.full-width { grid-column: span 1; }
+            .form-container { padding: 30px; }
+        }
+    </style>
+</head>
+<body>
+
+    <section class="hero">
+        <div class="container hero-content">
+            <h1>Upgrade the Driver Environment.</h1>
+            <p>Premium ergonomic support designed for operational endurance. Explore bulk procurement and structured pilot programs for professional fleets and organizations.</p>
+            <a href="#form" class="btn">Inquire for Business</a>
+        </div>
+    </section>
+
+    <section class="container text-center">
+        <h2>Built for the Long Haul.</h2>
+        <div class="grid-3">
+            <div>
+                <div class="icon-placeholder"></div>
+                <h3>Commercial Fleets</h3>
+                <p>Support driver retention and upgrade cabin ergonomics across your logistics network.</p>
+            </div>
+            <div>
+                <div class="icon-placeholder"></div>
+                <h3>Aviation & Transit</h3>
+                <p>Reliable, sustained support for operators working long-duration routes.</p>
+            </div>
+            <div>
+                <div class="icon-placeholder"></div>
+                <h3>Gov & Institutional</h3>
+                <p>Durable, high-performance comfort for high-stress operational vehicles.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="container">
+        <h2>Comfort as an Operational Advantage.</h2>
+        
+        <div class="benefit-row">
+            <div class="benefit-text">
+                <h3>Targeted Fatigue Reduction</h3>
+                <p>Engineered to support sustained posture, reducing the compounding physical strain of long shifts and heavy drive times.</p>
+            </div>
+            <div class="benefit-image">[Macro Material Texture Image]</div>
+        </div>
+
+        <div class="benefit-row">
+            <div class="benefit-text">
+                <h3>Built for Heavy Deployment</h3>
+                <p>Constructed with premium, high-density materials designed to withstand daily, multi-shift professional use.</p>
+            </div>
+            <div class="benefit-image">[Product Stitching Detail Image]</div>
+        </div>
+        
+        <div class="benefit-row">
+            <div class="benefit-text">
+                <h3>An Investment in Retention</h3>
+                <p>Upgrading the physical workspace demonstrates a direct, tangible commitment to driver well-being and operational safety.</p>
+            </div>
+            <div class="benefit-image">[Product in Cab Environment Image]</div>
+        </div>
+    </section>
+
+    <section class="pilot-section">
+        <div class="container pilot-content">
+            <h2>The Pilot Evaluation.</h2>
+            <p>We don’t expect you to outfit your entire fleet blindly. We partner with select organizations to run structured pilot evaluations. Deploy PillowFlow to a core group of drivers, collect real-world feedback, and evaluate the impact before committing to a bulk rollout.</p>
+            <br>
+            <a href="#form" class="btn btn-outline">Apply for a Pilot Program</a>
+        </div>
+    </section>
+
+    <section class="container">
+        <h2>Ongoing Field Evaluation.</h2>
+        <p>PillowFlow is currently undergoing structured field testing with early pilot partners to quantify the impact on driver fatigue, sustained comfort levels, and equipment durability.</p>
+        
+        <div class="placeholder-box">
+            <p style="margin: 0; text-transform: uppercase; letter-spacing: 0.05em; font-size: 0.9rem;">
+                Validated driver satisfaction scores, pilot outcomes, and operational case studies will be published here.
+            </p>
+        </div>
+    </section>
+
+    <section class="container">
+        <h2 style="text-align: center;">Procurement & Partnership.</h2>
+        <div class="steps">
+            <div class="step">
+                <div class="step-number">1</div>
+                <h3>Inquiry</h3>
+                <p>Submit your operational requirements below.</p>
+            </div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <h3>Alignment</h3>
+                <p>PillowFlow reviews the use case and determines the best path forward.</p>
+            </div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <h3>Deployment</h3>
+                <p>Ship units. Pilot partners receive dedicated onboarding flows.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="form" class="form-section">
+        <div class="container">
+            <div class="form-container">
+                <h2 style="text-align: center; margin-bottom: 40px;">Start the Conversation.</h2>
+                <form action="#" method="POST">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <input type="text" placeholder="First Name" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="text" placeholder="Last Name" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" placeholder="Work Email" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="text" placeholder="Company / Organization Name" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="text" placeholder="Role / Title" required>
+                        </div>
+                        <div class="form-group">
+                            <select required>
+                                <option value="" disabled selected>Estimated Fleet Size / Volume</option>
+                                <option value="1-10">1-10</option>
+                                <option value="11-50">11-50</option>
+                                <option value="51-200">51-200</option>
+                                <option value="200+">200+</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group full-width">
+                            <div class="radio-group">
+                                <span>Primary Interest:</span>
+                                <label><input type="radio" name="interest" value="bulk" required> Bulk Purchase</label>
+                                <label><input type="radio" name="interest" value="pilot"> Apply for Pilot Program</label>
+                            </div>
+                        </div>
+
+                        <div class="form-group full-width">
+                            <textarea placeholder="Message / Operational Details (Optional)"></textarea>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn submit-btn">Submit Inquiry</button>
+                    
+                    <div class="form-footer">
+                        <p style="margin: 0;"><strong>What Happens Next:</strong> Upon submission, an operations specialist will review and follow up within 48 hours. Pilot availability is limited.</p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+</body>
+</html>
